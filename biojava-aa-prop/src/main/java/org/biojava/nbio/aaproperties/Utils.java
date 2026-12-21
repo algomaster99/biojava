@@ -119,13 +119,13 @@ public class Utils {
 		}
 
 		// TODO: Should be StringJoiner once JDK8 used
-		StringBuilder stringBuilder = new StringBuilder();
-		for(char c: invalidCharSet){
-			stringBuilder.append("\'" + c + "\'");
-		}
-		stringBuilder.deleteCharAt(stringBuilder.length()-1);
-		stringBuilder.append(" are being replaced with '-'");
-		logger.warn(stringBuilder.toString());
+		// StringBuilder stringBuilder = new StringBuilder();
+		// for(char c: invalidCharSet){
+		// 	stringBuilder.append("\'" + c + "\'");
+		// }
+		// stringBuilder.deleteCharAt(stringBuilder.length()-1);
+		// stringBuilder.append(" are being replaced with '-'");
+		// logger.warn(stringBuilder.toString());
 
 		return cleanSeq.toString();
 	}
@@ -167,9 +167,8 @@ public class Utils {
 		}
 		if(containInvalid){
 			String cSeq = cleanSequence(sequence, cSet);
-			logger.warn("There exists invalid characters in the sequence. Computed results might not be precise.");
-			logger.warn("To remove this warning: Please use org.biojava.nbio.aaproperties.Utils.cleanSequence to clean sequence.");
-
+			// logger.warn("There exists invalid characters in the sequence. Computed results might not be precise.");
+			// logger.warn("To remove this warning: Please use org.biojava.nbio.aaproperties.Utils.cleanSequence to clean sequence.");
 			return cSeq;
 		}
 		else{

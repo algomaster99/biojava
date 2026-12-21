@@ -84,10 +84,20 @@ public class CommandPrompt {
 		printHeader(output, propertyList, specificList, delimiter);
 		LinkedHashMap<String, ProteinSequence> a = readInputFile(inputLocation, aaTable);
 		//Need for the last sequence
+		int count = 0;
+		int fivePercent = a.entrySet().size()/20;
 		for(Entry<String, ProteinSequence> entry:a.entrySet()){
 			compute(output, entry.getValue().getOriginalHeader(), entry.getValue().getSequenceAsString().trim(), delimiter, aaTable, propertyList, specificList,
 					decimalPlace);
+			count++;
+			if (fivePercent == 0)
+				System.out.print("Processing sequences: "+count+"\r");
+			else if (count % fivePercent == 0) {
+				int percentage = 5 * (count / fivePercent);
+				System.out.print("Processing sequences: "+percentage+"%\r");
+			}
 		}
+		System.out.println();
 		output.close();
 	}
 
